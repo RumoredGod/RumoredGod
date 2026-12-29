@@ -91,11 +91,20 @@ def size(lines, sx, sy):
     return min(.87 * sx / (max(len(l) for l in lines) * 8 * SX), .80 * sy / (len(lines) * 13.2 - 3), sx * {1: .0155, 2: .0135}.get(len(lines), .0118))
 
 
+def keystrokes(n):
+    ""
+    R = random.Random(5); t, out = .8, []
+    for j, s in enumerate(TX["room"][0]["lines"]):
+        for i, c in enumerate(say(s, n, i=0)): out.append((t, j, i, c)); t += .075 * R.choice((1, 1, 1, 1.6, .8, 1.8)) * (.6 if c == " " else 1)
+        t += .22
+    return out, t
+
+
 def room(n, box=None):
     ""
     L, M, k = room_layers(n); x0, y0, x1, y1 = box or (0, 0, W, HH); bw, bh = x1 - x0, y1 - y0; sc = L["amb"].width / W; crop = lambda im: im.crop((round(x0 * sc), round(y0 * sc), round(x1 * sc), round(y1 * sc)))
     g = next(s for s in M["screens"] if s["id"] == 0)["grid"]; sx, sy = (g[8][0] - g[0][0]) * W, (g[-9][1] - g[0][1]) * HH; at = lambda lines, d: f"1 0 0 1 {f(g[0][0] * W - x0 + sx * .07)} {f(g[0][1] * HH - y0 + (sy - (len(lines) * 13.2 - 3) * d) / 2)}"
-    order = sorted([l for l in L if l[0] in "gs"], key=lambda l: (l[0] != "g", int(l[1:]))); many = {l: sum(s["group"] == l for s in M["screens"]) for l in order}; step = min(.46, 3.0 / max(1, len(order) - 1)); said = [s for s in TX["room"][0]["lines"] if "{i}" not in s]; lead = .25 + sum(map(len, said)) * .05 * 1.3 + sum(TX["room"][0].get("pauses", [.2] * 9)[:len(said)]); on = {l: lead + step * i for i, l in enumerate(order)}; boot = max(on.values()); last = order[-1]
+    order = sorted([l for l in L if l[0] in "gs"], key=lambda l: (l[0] != "g", int(l[1:]))); many = {l: sum(s["group"] == l for s in M["screens"]) for l in order}; step = min(.46, 3.0 / max(1, len(order) - 1)); typing, lead = keystrokes(n); on = {l: lead + step * i for i, l in enumerate(order)}; boot = max(on.values()); last = order[-1]
     tick, c = [], 0
     for i, l in enumerate(order): m = many[l]; j = min(m, 6); nx = on[order[i + 1]] if i + 1 < len(order) else on[l] + step; tick += [(on[l] + (nx - on[l]) * q / j, max(1, round((c + m * (q + 1) / j) * n / k))) for q in range(j)]; c += m
 
@@ -103,10 +112,16 @@ def room(n, box=None):
     for p in TX["room"]:
         ln = p["lines"]; typed = sum(len(s) for s in ln if "{i}" not in s) * .065 + sum(p.get("pauses", [.2] * 9)[:max(0, len(ln) - 1)]); ready = max(t + typed, boot + .4 if any("{i}" in s for s in ln) else 0); pages.append((p, t, ready + p.get("hold", 3))); t = pages[-1][2] + .5
     FAIL = t + .6; T = round(FAIL + 3.4, 2); TIME["room"] = dict(boot=boot, dark=FAIL, T=T); doc = Doc(bw, bh, T, say(TX["alt"]["room"], n), 3); pic = lambda name, q: doc.image(webp(crop(L[name]), q))
-    doc.add(f'<image href="{webp(crop(L["amb"]), 84)}" width="{f(bw)}" height="{f(bh)}" preserveAspectRatio="none"/>'); lamp = doc.id("lamp"); doc.add(f'<g class="s"><g id="{lamp}">{pic("lamp", 84)}{walker(doc, k, FAIL + .25, FAIL + 1.95, -x0, -y0)}</g></g>'); doc.css.append(f"@keyframes {lamp}{{0%,to{{transform:translate(-.9px,.3px)}}25%{{transform:translate(0,-.2px)}}50%{{transform:translate(1px,.2px)}}75%{{transform:translate(.1px,-.3px)}}}}#{lamp}{{animation:{lamp} 7.2s steps(9) infinite}}")
+    doc.add(f'<image href="{webp(crop(L["amb"]), 84)}" width="{f(bw)}" height="{f(bh)}" preserveAspectRatio="none"/>'); lamp = doc.id("lamp"); doc.add(f'<g class="s"><g id="{lamp}">{doc.layer(pic("lamp", 84), [(0, 1), (FAIL + .25, .35), (FAIL + .42, .85), (FAIL + .60, .15), (FAIL + 1.0, .6), (FAIL + 1.15, 1)], cls="")}</g></g>'); doc.css.append(f"@keyframes {lamp}{{0%,to{{transform:translate(-.9px,.3px)}}25%{{transform:translate(0,-.2px)}}50%{{transform:translate(1px,.2px)}}75%{{transform:translate(.1px,-.3px)}}}}#{lamp}{{animation:{lamp} 7.2s steps(9) infinite}}")
     body = ""
     for p, a, b in pages:
-        ln = p["lines"]; full = [say(s, n) for s in ln]; d = size(full, sx, sy); hold = dict(enumerate(p.get("pauses", [.2] * 9))); inner = doc.page([("" if "{i}" in o else s) for o, s in zip(ln, full)], a, b, "", d, sx=SX, pace=.05, holds=hold, erase=.4, cursor=not any("{i}" in o for o in ln)) if any("{i}" not in o and o for o in ln) else ""
+        ln = p["lines"]; full = [say(s, n) for s in ln]; d = size(full, sx, sy); inner = ""; at_line = lambda j: f'translate(0 {f(j * 13.2 * d)}) scale({f(d * SX, 3)} {f(d, 3)})'
+        for j, o in enumerate(ln):
+            mine = [q for q in typing if q[1] == j]; end = lead if "{i}" in o else b - .3; wide = len(mine) * 8 * d * SX; e = doc.id("h"); doc.keys(e, "opacity", [(0, 0), (mine[0][0], .4), (mine[len(mine) // 2][0], .7), (mine[-1][0], 1), (end, 0)]); inner += f'<ellipse id="{e}" cx="{f(wide / 2)}" cy="{f(j * 13.2 * d + 5.5 * d)}" rx="{f(wide / 2 + 16 * d)}" ry="{f(15 * d)}" fill="url(#hg)"/><g fill="#e6f2ff" transform="{at_line(j)}">'
+            for tc, _, i, c in mine:
+                if c != " ": e = doc.id("k"); doc.keys(e, "visibility", [(0, "hidden"), (tc, "visible"), (end, "hidden")]); inner += f'<use id="{e}" href="{doc.glyph(c)}" x="{i * dots.CW}"/>'
+            inner += "</g>"
+        put = lambda x, j: f"translate({f(x * dots.CW * d * SX)}px,{f(j * 13.2 * d)}px)"; tail = next((j for j, o in enumerate(ln) if "{i}" in o), len(ln) - 1); e = doc.id("c"); doc.keys(e, "transform", [(0, put(0, 0))] + [(tc + .01, put(i + 1, j)) for tc, j, i, c in typing] + [(tq, put(len(say(ln[tail], n, i=v)), tail)) for tq, v in tick if "{i}" in ln[tail]] + [(b - .3, put(0, 0))]); doc.css.append("@keyframes cb{50%{opacity:0}}#cb{animation:cb .9s step-end infinite}"); inner += f'<g id="{e}"><rect id="cb" width="{f(7 * d * SX)}" height="{f(10 * d)}" fill="#e6f2ff"/></g>'
         for j, o in enumerate(ln):
             if "{i}" not in o: continue
             y = j * 13.2 * d
@@ -122,7 +137,7 @@ def room(n, box=None):
         for q in sorted(free[i * 2:i * 2 + 2]): pts += [(q, .52), (q + .07, .86), (q + .13, 1)]
         d = .02 * (i % 5); pts += [(FAIL + d, .45), (FAIL + .08 + d, .7), (FAIL + .16 + d, 0)]; doc.add(doc.layer(pic(l, 82), pts))
         if l == last: im = crop(L[l]).filter(ImageFilter.GaussianBlur(3)); u = webp(im, 40, (im.width // 3, im.height // 3)); doc.add(doc.layer(doc.image(u), [(0, 0), (t + .16, .9), (t + .24, .6), (t + .34, .35), (t + .42, 0)]))
-    motes(doc, k, L["lamp"], 34, -x0, -y0); doc.grain(GRAIN, .13); st = None
+    doc.grain(GRAIN, .13); st = None
     for l in L: st = ImageChops.screen(st, L[l]) if st else L[l]
     ln = [say(s, n) for s in TX["room_still"]]; d = size(ln, sx, sy); sd = Doc(bw, bh, 1, doc.label); sd.add(f'<image href="{webp(crop(st), 84)}" width="{f(bw)}" height="{f(bh)}" preserveAspectRatio="none"/><g class="s" transform="matrix({at(ln, d)})">{sd.page(ln, 0, None, "", d, sx=SX, still=True)}</g>'); return doc.out(), sd.out(True)
 
