@@ -95,18 +95,18 @@ def room(n, box=None):
     ""
     L, M, k = room_layers(n); x0, y0, x1, y1 = box or (0, 0, W, HH); bw, bh = x1 - x0, y1 - y0; sc = L["amb"].width / W; crop = lambda im: im.crop((round(x0 * sc), round(y0 * sc), round(x1 * sc), round(y1 * sc)))
     g = next(s for s in M["screens"] if s["id"] == 0)["grid"]; sx, sy = (g[8][0] - g[0][0]) * W, (g[-9][1] - g[0][1]) * HH; at = lambda lines, d: f"1 0 0 1 {f(g[0][0] * W - x0 + sx * .07)} {f(g[0][1] * HH - y0 + (sy - (len(lines) * 13.2 - 3) * d) / 2)}"
-    order = sorted([l for l in L if l[0] in "gs"], key=lambda l: (l[0] != "g", int(l[1:]))); many = {l: sum(s["group"] == l for s in M["screens"]) for l in order}; step = min(.46, 3.0 / max(1, len(order) - 1)); on = {l: 0 if not i else .3 + step * i for i, l in enumerate(order)}; boot = max(on.values()); last = order[-1]
+    order = sorted([l for l in L if l[0] in "gs"], key=lambda l: (l[0] != "g", int(l[1:]))); many = {l: sum(s["group"] == l for s in M["screens"]) for l in order}; step = min(.46, 3.0 / max(1, len(order) - 1)); said = [s for s in TX["room"][0]["lines"] if "{i}" not in s]; lead = .25 + sum(map(len, said)) * .05 * 1.3 + sum(TX["room"][0].get("pauses", [.2] * 9)[:len(said)]); on = {l: lead + step * i for i, l in enumerate(order)}; boot = max(on.values()); last = order[-1]
     tick, c = [], 0
     for i, l in enumerate(order): m = many[l]; j = min(m, 6); nx = on[order[i + 1]] if i + 1 < len(order) else on[l] + step; tick += [(on[l] + (nx - on[l]) * q / j, max(1, round((c + m * (q + 1) / j) * n / k))) for q in range(j)]; c += m
 
-    pages, t = [], .35
+    pages, t = [], .25
     for p in TX["room"]:
-        ln = p["lines"]; typed = sum(len(s) for s in ln if "{i}" not in s) * .085 + sum(p.get("pauses", [.2] * 9)[:max(0, len(ln) - 1)]); ready = max(t + typed, boot + .4 if any("{i}" in s for s in ln) else 0); pages.append((p, t, ready + p.get("hold", 3))); t = pages[-1][2] + .5
+        ln = p["lines"]; typed = sum(len(s) for s in ln if "{i}" not in s) * .065 + sum(p.get("pauses", [.2] * 9)[:max(0, len(ln) - 1)]); ready = max(t + typed, boot + .4 if any("{i}" in s for s in ln) else 0); pages.append((p, t, ready + p.get("hold", 3))); t = pages[-1][2] + .5
     FAIL = t + .6; T = round(FAIL + 3.4, 2); TIME["room"] = dict(boot=boot, dark=FAIL, T=T); doc = Doc(bw, bh, T, say(TX["alt"]["room"], n), 3); pic = lambda name, q: doc.image(webp(crop(L[name]), q))
     doc.add(f'<image href="{webp(crop(L["amb"]), 84)}" width="{f(bw)}" height="{f(bh)}" preserveAspectRatio="none"/>'); lamp = doc.id("lamp"); doc.add(f'<g class="s"><g id="{lamp}">{pic("lamp", 84)}{walker(doc, k, FAIL + .25, FAIL + 1.95, -x0, -y0)}</g></g>'); doc.css.append(f"@keyframes {lamp}{{0%,to{{transform:translate(-.9px,.3px)}}25%{{transform:translate(0,-.2px)}}50%{{transform:translate(1px,.2px)}}75%{{transform:translate(.1px,-.3px)}}}}#{lamp}{{animation:{lamp} 7.2s steps(9) infinite}}")
     body = ""
     for p, a, b in pages:
-        ln = p["lines"]; full = [say(s, n) for s in ln]; d = size(full, sx, sy); hold = dict(enumerate(p.get("pauses", [.2] * 9))); inner = doc.page([("" if "{i}" in o else s) for o, s in zip(ln, full)], a, b, "", d, sx=SX, pace=.075, holds=hold, erase=.4, cursor=not any("{i}" in o for o in ln)) if any("{i}" not in o and o for o in ln) else ""
+        ln = p["lines"]; full = [say(s, n) for s in ln]; d = size(full, sx, sy); hold = dict(enumerate(p.get("pauses", [.2] * 9))); inner = doc.page([("" if "{i}" in o else s) for o, s in zip(ln, full)], a, b, "", d, sx=SX, pace=.05, holds=hold, erase=.4, cursor=not any("{i}" in o for o in ln)) if any("{i}" not in o and o for o in ln) else ""
         for j, o in enumerate(ln):
             if "{i}" not in o: continue
             y = j * 13.2 * d
