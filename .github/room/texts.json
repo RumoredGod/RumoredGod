@@ -1,0 +1,63 @@
+{
+ "limits": {
+  "room": [
+   4,
+   14
+  ],
+  "screen": [
+   3,
+   22
+  ],
+  "window": [
+   3,
+   24
+  ]
+ },
+ "room": [
+  {
+   "lines": [
+    "each one is",
+    "a merged fix.",
+    "{i} so far."
+   ],
+   "hold": 9.0
+  }
+ ],
+ "room_after_dark": [],
+ "room_still": [
+  "each one is",
+  "a merged fix.",
+  "{n} so far."
+ ],
+ "screen": {
+  "lines": [
+   "users online: 1",
+   "people in the room: 2",
+   "you did not notice."
+  ],
+  "pauses": [
+   0.6,
+   1.9
+  ],
+  "hold": 1.5
+ },
+ "window": {
+  "lines": [
+   "it is raining.",
+   "{k} windows are lit."
+  ],
+  "pauses": [
+   0.9
+  ]
+ },
+ "under": "{n} times a stranger said yes:",
+ "all": "all {n}",
+ "ask_screen": "look at the screen",
+ "ask_window": "look out the window",
+ "bio": "quiet room. come in.",
+ "alt": {
+  "room": "A dark repair room at night. Old machines switch on one by one, each shows a project: {names}. The big screen says: each one is a merged fix. {n} so far. The name RUMORED GOD is cast in light on the wall.",
+  "screen": "The big screen up close. It types: users online: 1. people in the room: 2. you did not notice. Then it goes dark, and for a blink the glass shows an open door behind you with someone standing in it.",
+  "window": "A night street seen through torn paper on the window. It is raining. {k} windows are lit."
+ }
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "repo": "croc",
+  "full": "schollz/croc",
+  "title": "fix: resume and overwrite read-only files",
+  "url": "https://github.com/schollz/croc/pull/1585",
+  "at": "2026-12-28T10:43:00Z"
+ },
+ {
+  "repo": "buzz",
+  "full": "chidiwilliams/buzz",
+  "title": "Import only the linked video when the URL also names a playlist",
+  "url": "https://github.com/chidiwilliams/buzz/pull/1783",
+  "at": "2026-12-28T22:29:05Z"
+ },
+ {
+  "repo": "ohmyzsh",
+  "full": "ohmyzsh/ohmyzsh",
+  "title": "fix(sudo): bring back only the last command, as typed",
+  "url": "https://github.com/ohmyzsh/ohmyzsh/pull/14419",
+  "at": "2026-12-28T22:36:51Z"
+ },
+ {
+  "repo": "lighthouse",
+  "full": "GoogleChrome/lighthouse",
+  "title": "core(page-functions): handle forms with a control named \"id\"",
+  "url": "https://github.com/GoogleChrome/lighthouse/pull/17774",
+  "at": "2026-12-29T01:44:50Z"
+ },
+ {
+  "repo": "skills",
+  "full": "vercel-labs/skills",
+  "title": "fix(use): start agents installed with npm on Windows",
+  "url": "https://github.com/vercel-labs/skills/pull/3386",
+  "at": "2026-12-29T02:00:28Z"
+ },
+ {
+  "repo": "calibre",
+  "full": "kovidgoyal/calibre",
+  "title": "Heuristic processing: Fix scene breaks such as * * * being turned into italics",
+  "url": "https://github.com/kovidgoyal/calibre/pull/3666",
+  "at": "2026-12-29T02:28:07Z"
+ },
+ {
+  "repo": "FunASR",
+  "full": "modelscope/FunASR",
+  "title": "fix(vad): treat a silence score that rounds to 1.0 as silence",
+  "url": "https://github.com/modelscope/FunASR/pull/4398",
+  "at": "2026-12-29T02:48:17Z"
+ },
+ {
+  "repo": "glances",
+  "full": "nicolargo/glances",
+  "title": "fix(stdout): wait for the first collection before the CSV header",
+  "url": "https://github.com/nicolargo/glances/pull/4051",
+  "at": "2026-12-29T11:02:41Z"
+ },
+ {
+  "repo": "ultralytics",
+  "full": "ultralytics/ultralytics",
+  "title": "Keep backslashes in quoted Windows paths on the CLI",
+  "url": "https://github.com/ultralytics/ultralytics/pull/28074",
+  "at": "2026-12-29T12:30:20Z"
+ }
+]
