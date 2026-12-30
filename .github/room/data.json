@@ -61,5 +61,12 @@
   "title": "Keep backslashes in quoted Windows paths on the CLI",
   "url": "https://github.com/ultralytics/ultralytics/pull/28074",
   "at": "2026-12-29T12:30:20Z"
+ },
+ {
+  "repo": "MoneyPrinterTurbo",
+  "full": "harry0703/MoneyPrinterTurbo",
+  "title": "fix(subtitle): reject invalid Whisper language codes before generation",
+  "url": "https://github.com/harry0703/MoneyPrinterTurbo/pull/2068",
+  "at": "2026-12-30T03:37:54Z"
  }
 ]
