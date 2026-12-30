@@ -68,5 +68,12 @@
   "title": "fix(subtitle): reject invalid Whisper language codes before generation",
   "url": "https://github.com/harry0703/MoneyPrinterTurbo/pull/2068",
   "at": "2026-12-30T03:37:54Z"
+ },
+ {
+  "repo": "jq",
+  "full": "jqlang/jq",
+  "title": "Use UTF-8 as the process code page on Windows",
+  "url": "https://github.com/jqlang/jq/pull/3926",
+  "at": "2026-12-30T13:12:29Z"
  }
 ]
