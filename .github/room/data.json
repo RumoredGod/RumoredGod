@@ -82,5 +82,12 @@
   "title": "fix(folders): count every subfolder on Windows",
   "url": "https://github.com/nicolargo/glances/pull/4057",
   "at": "2026-12-30T13:56:48Z"
+ },
+ {
+  "repo": "croc",
+  "full": "schollz/croc",
+  "title": "fix: transfer small files sent with --zip",
+  "url": "https://github.com/schollz/croc/pull/1592",
+  "at": "2026-12-30T15:06:50Z"
  }
 ]
