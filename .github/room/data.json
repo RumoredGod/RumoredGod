@@ -75,5 +75,12 @@
   "title": "Use UTF-8 as the process code page on Windows",
   "url": "https://github.com/jqlang/jq/pull/3926",
   "at": "2026-12-30T13:12:29Z"
+ },
+ {
+  "repo": "glances",
+  "full": "nicolargo/glances",
+  "title": "fix(folders): count every subfolder on Windows",
+  "url": "https://github.com/nicolargo/glances/pull/4057",
+  "at": "2026-12-30T13:56:48Z"
  }
 ]
