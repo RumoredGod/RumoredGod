@@ -89,5 +89,12 @@
   "title": "fix: transfer small files sent with --zip",
   "url": "https://github.com/schollz/croc/pull/1592",
   "at": "2026-12-30T15:06:50Z"
+ },
+ {
+  "repo": "glances",
+  "full": "nicolargo/glances",
+  "title": "fix(folders): skip junctions and count names ending with a space on Windows",
+  "url": "https://github.com/nicolargo/glances/pull/4092",
+  "at": "2026-12-31T07:52:16Z"
  }
 ]
