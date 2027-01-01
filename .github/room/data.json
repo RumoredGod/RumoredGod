@@ -96,5 +96,12 @@
   "title": "fix(folders): skip junctions and count names ending with a space on Windows",
   "url": "https://github.com/nicolargo/glances/pull/4092",
   "at": "2026-12-31T07:52:16Z"
+ },
+ {
+  "repo": "td",
+  "full": "tdlib/td",
+  "title": "Support t.me/oauth?startapp links",
+  "url": "https://github.com/tdlib/td/pull/3854",
+  "at": "2027-01-01T01:34:48Z"
  }
 ]
