@@ -103,5 +103,12 @@
   "title": "Support t.me/oauth?startapp links",
   "url": "https://github.com/tdlib/td/pull/3854",
   "at": "2027-01-01T01:34:48Z"
+ },
+ {
+  "repo": "td",
+  "full": "tdlib/td",
+  "title": "Check UTF-8 validness of HTML attribute values",
+  "url": "https://github.com/tdlib/td/pull/3857",
+  "at": "2027-01-01T09:22:17Z"
  }
 ]
