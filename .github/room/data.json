@@ -110,5 +110,12 @@
   "title": "Check UTF-8 validness of HTML attribute values",
   "url": "https://github.com/tdlib/td/pull/3857",
   "at": "2027-01-01T09:22:17Z"
+ },
+ {
+  "repo": "pipenv",
+  "full": "pypa/pipenv",
+  "title": "fix: let pipenv new and pylock --validate be piped on Windows",
+  "url": "https://github.com/pypa/pipenv/pull/7272",
+  "at": "2027-01-02T13:01:52Z"
  }
 ]
