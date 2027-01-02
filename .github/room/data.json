@@ -117,5 +117,12 @@
   "title": "fix: let pipenv new and pylock --validate be piped on Windows",
   "url": "https://github.com/pypa/pipenv/pull/7272",
   "at": "2027-01-02T13:01:52Z"
+ },
+ {
+  "repo": "actual",
+  "full": "actualbudget/actual",
+  "title": "Fix imported amounts like \"1.234,56 kr.\" becoming 100 times larger",
+  "url": "https://github.com/actualbudget/actual/pull/10325",
+  "at": "2027-01-02T14:02:49Z"
  }
 ]
