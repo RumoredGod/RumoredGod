@@ -124,5 +124,12 @@
   "title": "Fix imported amounts like \"1.234,56 kr.\" becoming 100 times larger",
   "url": "https://github.com/actualbudget/actual/pull/10325",
   "at": "2027-01-02T14:02:49Z"
+ },
+ {
+  "repo": "ImageMagick",
+  "full": "ImageMagick/ImageMagick",
+  "title": "Read Windows paths and names with apostrophes from a file list",
+  "url": "https://github.com/ImageMagick/ImageMagick/pull/9408",
+  "at": "2027-01-02T15:24:33Z"
  }
 ]
