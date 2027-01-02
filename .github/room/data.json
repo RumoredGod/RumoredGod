@@ -145,5 +145,12 @@
   "title": "blob/fileblob: keep a blob's attributes when replacing it fails",
   "url": "https://github.com/google/go-cloud/pull/3960",
   "at": "2027-01-02T16:59:21Z"
+ },
+ {
+  "repo": "SkillEvaluator",
+  "full": "NVIDIA/SkillEvaluator",
+  "title": "fix(tier1): read UTF-8 scanner output as UTF-8 on Windows",
+  "url": "https://github.com/NVIDIA/SkillEvaluator/pull/1367",
+  "at": "2027-01-02T18:28:01Z"
  }
 ]
